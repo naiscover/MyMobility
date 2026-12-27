@@ -156,13 +156,13 @@
       'skip-nav':                   'Skip to navigation',
       // Toolbar
       'toolbar-label':              'Accessibility',
-      'btn-text-decrease-label':    'Decrease text size',
+      'btn-text-decrease-label':    'A− Decrease text size',
       'btn-text-reset-label':       'Reset text size to default',
-      'btn-text-increase-label':    'Increase text size',
+      'btn-text-increase-label':    'A+ Increase text size',
       'btn-high-contrast-label':    'Toggle high contrast mode',
       'btn-dyslexia-label':         'Toggle dyslexia-friendly font',
       'btn-reduce-motion-label':    'Toggle reduced motion',
-      'btn-lang-label':             'Switch language to French',
+      'btn-lang-label':             'FR Switch language to French',
       'btn-lang-display':           'FR',
       // Nav
       'nav-about':                  'About',
@@ -253,7 +253,7 @@
       // Accessibility section
       'a11y-tag':                   'WCAG 2.1 AAA',
       'a11y-heading':               'Accessibility by design',
-      'a11y-intro':                 'This website is built to WCAG 2.1 Level AAA standards — the highest level of web accessibility. Here is how each principle is applied.',
+      'a11y-intro':                 'This website is designed around the WCAG 2.1 guidelines, aiming for Level AAA — the highest level of web accessibility. Here is how each principle is applied.',
       'a11y-perceivable':           'Perceivable',
       'a11y-operable':              'Operable',
       'a11y-understandable':        'Understandable',
@@ -285,7 +285,7 @@
       'res-4-link':                 'Check Contrast',
       // Footer
       'footer-tagline':             'Built with accessibility first.',
-      'footer-compliance':          'WCAG 2.1 Level AAA compliant. Accessible to screen readers, keyboard users, and low-vision users.',
+      'footer-compliance':          'Designed to WCAG 2.1 guidelines. Built for screen readers, keyboard users, and low-vision users.',
       'footer-copy':                '© 2025 MyMobility. Created for accessibility awareness.',
     },
 
@@ -295,13 +295,13 @@
       'skip-main':                  'Aller au contenu principal',
       'skip-nav':                   'Aller à la navigation',
       'toolbar-label':              'Accessibilité',
-      'btn-text-decrease-label':    'Réduire la taille du texte',
+      'btn-text-decrease-label':    'A− Réduire la taille du texte',
       'btn-text-reset-label':       'Réinitialiser la taille du texte',
-      'btn-text-increase-label':    'Augmenter la taille du texte',
+      'btn-text-increase-label':    'A+ Augmenter la taille du texte',
       'btn-high-contrast-label':    'Activer le mode contraste élevé',
       'btn-dyslexia-label':         'Activer la police dyslexie',
       'btn-reduce-motion-label':    'Réduire les animations',
-      'btn-lang-label':             'Passer en anglais',
+      'btn-lang-label':             'EN Passer en anglais',
       'btn-lang-display':           'EN',
       'nav-about':                  'À propos',
       'nav-types':                  'Types',
@@ -379,7 +379,7 @@
       'feat-6-body':                'Si l\'utilisateur voyage fréquemment, les cadres pliants et les composants amovibles sont importants. Le poids d\'un fauteuil motorisé (70–150 kg) affecte le chargement dans le véhicule. Les roues à dégagement rapide facilitent les transferts.',
       'a11y-tag':                   'WCAG 2.1 AAA',
       'a11y-heading':               'L\'accessibilité par conception',
-      'a11y-intro':                 'Ce site Web est construit selon les normes WCAG 2.1 Niveau AAA — le niveau le plus élevé d\'accessibilité Web. Voici comment chaque principe est appliqué.',
+      'a11y-intro':                 'Ce site Web est conçu selon les directives WCAG 2.1 et vise le niveau AAA — le niveau le plus élevé d\'accessibilité Web. Voici comment chaque principe est appliqué.',
       'a11y-perceivable':           'Perceptible',
       'a11y-operable':              'Utilisable',
       'a11y-understandable':        'Compréhensible',
@@ -409,7 +409,7 @@
       'res-4-body':                 'Outil en ligne gratuit pour vérifier les ratios de contraste des couleurs selon les normes WCAG AA et AAA pour toute paire de couleurs.',
       'res-4-link':                 'Vérifier le contraste',
       'footer-tagline':             'Conçu avec l\'accessibilité en priorité.',
-      'footer-compliance':          'Conforme WCAG 2.1 Niveau AAA. Accessible aux lecteurs d\'écran, aux utilisateurs du clavier et aux personnes malvoyantes.',
+      'footer-compliance':          'Conçu selon les directives WCAG 2.1. Pensé pour les lecteurs d\'écran, les utilisateurs du clavier et les personnes malvoyantes.',
       'footer-copy':                '© 2025 MyMobility. Créé pour la sensibilisation à l\'accessibilité.',
     }
   };
@@ -577,6 +577,9 @@
         const arrow = a.querySelector('span[aria-hidden]');
         a.childNodes[0].textContent = t['res-' + n + '-link'] + ' ';
         if (arrow) a.appendChild(arrow);
+        const title = card.querySelector('.resource-title');
+        a.setAttribute('aria-label', t['res-' + n + '-link'] + ': ' + (title ? title.textContent : '') +
+          (lang === 'fr' ? ' (s\'ouvre dans un nouvel onglet)' : ' (opens in new tab)'));
       }
     });
 
@@ -603,9 +606,8 @@
     // Footer compliance text (preserve the strong tag)
     const complianceP = document.querySelector('.footer-compliance p:first-child');
     if (complianceP) {
-      complianceP.innerHTML = '<strong>WCAG 2.1 Level AAA</strong> ' +
-        (lang === 'fr' ? 'conforme. Accessible aux lecteurs d\'écran, aux utilisateurs du clavier et aux personnes malvoyantes.'
-                       : 'compliant. Accessible to screen readers, keyboard users, and low-vision users.');
+      complianceP.innerHTML = (lang === 'fr' ? '<strong>Conçu selon les directives WCAG 2.1.</strong> Pensé pour les lecteurs d\'écran, les utilisateurs du clavier et les personnes malvoyantes.'
+                       : '<strong>Designed to WCAG 2.1</strong> guidelines. Built for screen readers, keyboard users, and low-vision users.');
     }
 
     localStorage.setItem('mm-lang', lang);
@@ -613,11 +615,15 @@
   }
 
   let langIsFr = false;
-  document.getElementById('btn-lang').addEventListener('click', function() {
-    langIsFr = !langIsFr;
-    this.setAttribute('aria-pressed', langIsFr);
-    applyTranslation(langIsFr ? 'fr' : 'en');
-  });
+  // Only the home page has a language button (Quiz and History are English only)
+  const btnLang = document.getElementById('btn-lang');
+  if (btnLang) {
+    btnLang.addEventListener('click', function() {
+      langIsFr = !langIsFr;
+      this.setAttribute('aria-pressed', langIsFr);
+      applyTranslation(langIsFr ? 'fr' : 'en');
+    });
+  }
 
   /* ══════════════════════════════════════════
      RESTORE SAVED PREFERENCES
@@ -647,9 +653,9 @@
       applyColorBlind(savedCb);
     }
     const savedLang = localStorage.getItem('mm-lang');
-    if (savedLang === 'fr') {
+    if (btnLang && savedLang === 'fr') {
       langIsFr = true;
-      document.getElementById('btn-lang').setAttribute('aria-pressed', true);
+      btnLang.setAttribute('aria-pressed', true);
       applyTranslation('fr');
     }
   })();
@@ -690,7 +696,9 @@
   ══════════════════════════════════════════ */
   document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
     anchor.addEventListener('click', function(e) {
-      const target = document.querySelector(this.getAttribute('href'));
+      const href = this.getAttribute('href');
+      if (href === '#') return; // logo link: let the browser go to the top
+      const target = document.querySelector(href);
       if (!target) return;
       e.preventDefault();
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -703,7 +711,7 @@
      ACTIVE NAV ON SCROLL
   ══════════════════════════════════════════ */
   const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
+  const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
   if ('IntersectionObserver' in window) {
     const obs = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {

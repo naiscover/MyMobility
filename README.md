@@ -1,6 +1,6 @@
 # MyMobility — Wheelchair Accessibility Guide
 
-> A fully accessible, WCAG 2.1 Level AAA compliant website about wheelchairs, mobility, and inclusive design.
+> An accessibility-focused website designed to WCAG 2.1 guidelines, about wheelchairs, mobility, and inclusive design.
 
 ---
 
@@ -26,7 +26,7 @@ Every visitor can customise their experience using the persistent toolbar at the
 
 All preferences are saved to `localStorage` and restored on return visits.
 
-### WCAG 2.1 AAA Compliance
+### WCAG 2.1 Design
 | Principle | Implementation |
 |---|---|
 | **Perceivable** | Colour contrast ≥ 7:1, descriptive alt text on every image, no colour-only information |
